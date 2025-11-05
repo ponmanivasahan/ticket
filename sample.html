@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Ticket Booking</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+      display: flex;
+      justify-content: center;
+      padding: 30px;
+    }
+
+    .container {
+      background-color: white;
+      padding: 20px 40px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    select {
+      padding: 5px;
+      font-size: 16px;
+    }
+
+    .screen {
+      background-color: #ccc;
+      height: 40px;
+      margin: 20px 0;
+      line-height: 40px;
+      font-weight: bold;
+      border-radius: 5px;
+    }
+
+    .seats-container {
+      display: grid;
+      grid-template-columns: repeat(8, 40px);
+      grid-gap: 10px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .seat {
+      width: 40px;
+      height: 40px;
+      background-color: gray;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .seat:hover {
+      background-color: #b0b0b0;
+    }
+
+    .seat.selected {
+      background-color: green;
+    }
+
+    .seat.booked {
+      background-color: red;
+      cursor: not-allowed;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    p {
+      font-size: 18px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Movie Ticket Booking</h1>
+    <label for="movie">Select Movie:</label>
+    <select id="movie">
+      <option value="300">Avengers – ₹300</option>
+      <option value="250">Inception – ₹250</option>
+      <option value="200">Joker – ₹200</option>
+    </select>
+    <div class="screen">SCREEN</div>
+    <div class="seats-container" id="seats-container"></div>
+    <p>Total Seats: <span id="count">0</span> | Total Price: ₹<span id="total">0</span></p>
+    <button id="confirmBtn">Confirm Booking</button>
+  </div>
+  <script>
+    const seatsContainer = document.getElementById('seats-container');
+    const movieSelect = document.getElementById('movie');
+    const count = document.getElementById('count');
+    const total = document.getElementById('total');
+    const confirmBtn = document.getElementById('confirmBtn');
+    let ticketPrice = movieSelect.value;
+    for (let i = 0; i < 5; i++) {
+      for (let j = 0; j < 8; j++) {
+        const seat = document.createElement('div');
+        seat.classList.add('seat');
+        seatsContainer.appendChild(seat);
+        seat.addEventListener('click', function() {
+          if (!seat.classList.contains('booked')) {
+            seat.classList.toggle('selected');
+            updateTotal();
+          }
+        });
+      }
+    }
+    function updateTotal() {
+      const selectedSeats = document.querySelectorAll('.seat.selected');
+      count.innerText = selectedSeats.length;
+      total.innerText = selectedSeats.length * ticketPrice;
+    }
+    movieSelect.addEventListener('change', function() {
+      ticketPrice = movieSelect.value;
+      updateTotal();
+    });
+    confirmBtn.addEventListener('click', function() {
+      const selectedSeats = document.querySelectorAll('.seat.selected');
+      if (selectedSeats.length === 0) {
+        alert('No seats selected!');
+        return;
+      }
+      selectedSeats.forEach(seat => {
+        seat.classList.remove('selected');
+        seat.classList.add('booked');
+      });
+      alert(`Booking Confirmed!\nSeats Booked: ${selectedSeats.length}\nTotal Price: ₹${selectedSeats.length * ticketPrice}`);
+      updateTotal();
+    });
+  </script>
+
+</body>
+</html>
